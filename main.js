@@ -87,6 +87,7 @@
       <section class="about">
         <h1>About</h1>
         <div class="body">
+          ${S.aboutPhoto ? `<img class="portrait fade" src="${esc(S.aboutPhoto)}" alt="${esc(S.name)}">` : ""}
           ${(S.about || []).map((p) => `<p>${esc(p)}</p>`).join("")}
           <div class="contact">
             ${S.email ? `<a class="link" href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : ""}
@@ -94,5 +95,6 @@
           </div>
         </div>
       </section>`;
+    fadeIn($("#main"));
   }
 })();

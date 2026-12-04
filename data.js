@@ -8,6 +8,7 @@ window.SITE = {
   name: "DOYEON KIM",
   instagram: "https://www.instagram.com/josefk.__/",  // 비워두면 메뉴에서 숨김
   email: "",              // 예: "hello@doyeonkim.kr"           (비워두면 숨김)
+  aboutPhoto: "images/about/portrait.jpg",   // About 페이지 사진 (비워두면 숨김)
   about: []             // 소개 문단. 예: ["첫 문단", "두 번째 문단"]
 };
 
