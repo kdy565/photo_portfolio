@@ -14,6 +14,34 @@ window.SITE = {
 
 window.SERIES = [
   {
+    slug: "matsuyama",
+    title: "MATSUYAMA",
+    year: "",
+    medium: "",
+    text: "",
+    cover: "R0002217.jpg",
+    photos: [
+      "1787473567000_R0002571.jpg",
+      "1787474089000_R0002580.jpg",
+      "1787474366000_R0002601.jpg",
+      "R0002002.jpg",
+      "R0002005.jpg",
+      "R0002042.jpg",
+      "R0002217.jpg",
+      "R0002598.jpg",
+      "R0002767.jpg",
+      "R0002770.jpg",
+      "R0003352.jpg",
+      "R0003354.jpg",
+      "R0003355.jpg",
+      "R0004131.jpg",
+      "R0004135.jpg",
+      "R0004140.jpg",
+      "R0004180.jpg",
+      "R0004284.jpg"
+    ]
+  },
+  {
     slug: "tokyo",
     title: "TOKYO",
     year: "",
@@ -74,34 +102,6 @@ window.SERIES = [
       "hp5_032.jpg",
       "hp5_034.jpg",
       "hp5_037.jpg"
-    ]
-  },
-  {
-    slug: "matsuyama",
-    title: "MATSUYAMA",
-    year: "",
-    medium: "",
-    text: "",
-    cover: "R0002217.jpg",
-    photos: [
-      "1787473567000_R0002571.jpg",
-      "1787474089000_R0002580.jpg",
-      "1787474366000_R0002601.jpg",
-      "R0002002.jpg",
-      "R0002005.jpg",
-      "R0002042.jpg",
-      "R0002217.jpg",
-      "R0002598.jpg",
-      "R0002767.jpg",
-      "R0002770.jpg",
-      "R0003352.jpg",
-      "R0003354.jpg",
-      "R0003355.jpg",
-      "R0004131.jpg",
-      "R0004135.jpg",
-      "R0004140.jpg",
-      "R0004180.jpg",
-      "R0004284.jpg"
     ]
   }
 ];
