@@ -27,8 +27,7 @@
         <div class="cover"><img class="fade" src="${src(s, s.cover || s.photos[0])}" alt="${esc(s.title)}" loading="lazy"></div>
         <div class="meta">
           <h2>${esc(s.title)}</h2>
-          <p class="sub">${[s.year, s.medium].filter(Boolean).map(esc).join(" · ")}</p>
-          <span class="more">SEE MORE</span>
+          ${s.year || s.medium ? `<p class="sub">${[s.year, s.medium].filter(Boolean).map(esc).join(" · ")}</p>` : ""}
         </div>
       </a>`).join("")}</section>`;
     fadeIn($("#main"));
@@ -44,7 +43,7 @@
       <section class="series-head">
         <h1>${esc(s.title)}</h1>
         <div class="info">
-          <p>${[s.year, s.medium].filter(Boolean).map(esc).join(" · ")}</p>
+          ${s.year || s.medium ? `<p>${[s.year, s.medium].filter(Boolean).map(esc).join(" · ")}</p>` : ""}
           ${s.text ? `<p class="text">${esc(s.text)}</p>` : ""}
         </div>
       </section>

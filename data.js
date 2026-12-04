@@ -6,12 +6,9 @@
 
 window.SITE = {
   name: "DOYEON KIM",
-  instagram: "",          // 예: "https://instagram.com/아이디"  (비워두면 메뉴에서 숨김)
+  instagram: "https://www.instagram.com/josefk.__/",  // 비워두면 메뉴에서 숨김
   email: "",              // 예: "hello@doyeonkim.kr"           (비워두면 숨김)
-  about: [
-    "여기에 짧은 소개를 적으세요.",
-    "두 번째 문단도 쓸 수 있습니다. 문단마다 따옴표로 감싸고 쉼표로 구분하세요."
-  ]
+  about: []             // 소개 문단. 예: ["첫 문단", "두 번째 문단"]
 };
 
 window.SERIES = [
@@ -19,7 +16,7 @@ window.SERIES = [
     slug: "tokyo",
     title: "TOKYO",
     year: "",
-    medium: "35mm B&W film",
+    medium: "",
     text: "",
     cover: "260219048.jpg",
     photos: [
@@ -40,7 +37,7 @@ window.SERIES = [
     slug: "hongkong",
     title: "HONG KONG",
     year: "",
-    medium: "Ilford HP5",
+    medium: "",
     text: "",
     cover: "hp5007.jpg",
     photos: [
@@ -81,8 +78,8 @@ window.SERIES = [
   {
     slug: "matsuyama",
     title: "MATSUYAMA",
-    year: "2026",
-    medium: "Ricoh GR IV",
+    year: "",
+    medium: "",
     text: "",
     cover: "R0002217.jpg",
     photos: [

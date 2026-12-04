@@ -10,7 +10,7 @@
 자기소개, 이메일, 인스타그램 주소도 `data.js` 맨 위 `SITE`에서 바꿉니다.
 
 ## 페이지
-- `index.html`: 시리즈 목록 (대표 사진 + 큰 제목 + SEE MORE)
+- `index.html`: 시리즈 목록 (대표 사진 + 큰 제목)
 - `series.html?s=<slug>`: 시리즈 사진 (클릭하면 크게 보기, ← → 키로 넘기기)
 - `about.html`: 소개
 
