@@ -17,5 +17,7 @@
 - 예전 주소 `series.html?s=<slug>`, `about.html`, `/works/`는 새 주소로 자동 이동합니다.
 
 ## 배포
+`style.css`, `main.js`, `data.js`를 고친 뒤에는 모든 `index.html`(홈, `about/`, `works/*/`)의 `?v=2` 숫자를 하나 올려 주세요. 방문자 브라우저에 남은 예전 파일 대신 새 파일을 받게 됩니다.
+
 Settings → Pages → Source: **Deploy from a branch**, `main` / `(root)`  
 Custom domain: `doyeonkim.kr` (`CNAME` 파일에 이미 들어 있음)
