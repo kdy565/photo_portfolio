@@ -83,6 +83,8 @@ img { display: block; max-width: 100%; }
   max-height: 88vh; width: auto; max-width: min(100%, 1280px);
   background: #151515;
 }
+/* 로딩 전 자리 잡기: 높이가 0이면 lazy 로딩이 전부 한꺼번에 시작됨 */
+.photos img:not(.in) { width: min(calc(100vw - 2 * var(--pad)), 1280px); aspect-ratio: 3 / 2; }
 .photos figcaption {
   margin-top: 12px; font-size: 11px; color: var(--dim); letter-spacing: .04em;
 }

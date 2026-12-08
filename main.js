@@ -2,17 +2,19 @@
   const S = window.SITE, LIST = window.SERIES;
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const src = (s, f) => `images/${s.slug}/${f}`;
+  const src = (s, f) => `/images/${s.slug}/${f}`;
+  const url = (s) => `/works/${encodeURIComponent(s.slug)}/`;
+  const abs = (p) => (/^(\/|https?:)/.test(p) ? p : "/" + p);
   const page = document.body.dataset.page;
 
   // Header
   const nav = [
-    `<a href="index.html" class="${page === "home" || page === "series" ? "on" : ""}">Works</a>`,
-    `<a href="about.html" class="${page === "about" ? "on" : ""}">About</a>`,
+    `<a href="/" class="${page === "home" || page === "series" ? "on" : ""}">Works</a>`,
+    `<a href="/about/" class="${page === "about" ? "on" : ""}">About</a>`,
     S.instagram ? `<a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram</a>` : ""
   ].join("");
   $("#header").innerHTML =
-    `<header class="site-header"><a class="site-title" href="index.html">${esc(S.name)}</a><nav class="site-nav">${nav}</nav></header>`;
+    `<header class="site-header"><a class="site-title" href="/">${esc(S.name)}</a><nav class="site-nav">${nav}</nav></header>`;
   $("#footer").innerHTML = `<footer class="site-footer">© ${new Date().getFullYear()} ${esc(S.name)}</footer>`;
 
   // Fade images in as they load
@@ -23,7 +25,7 @@
 
   if (page === "home") {
     $("#main").innerHTML = `<section class="series-list">${LIST.map((s) => `
-      <a class="series-row" href="series.html?s=${encodeURIComponent(s.slug)}">
+      <a class="series-row" href="${url(s)}">
         <div class="cover"><img class="fade" src="${src(s, s.cover || s.photos[0])}" alt="${esc(s.title)}" loading="lazy"></div>
         <div class="meta">
           <h2>${esc(s.title)}</h2>
@@ -34,7 +36,7 @@
   }
 
   if (page === "series") {
-    const slug = new URLSearchParams(location.search).get("s");
+    const slug = location.pathname.split("/").filter(Boolean)[1];
     const i = Math.max(0, LIST.findIndex((s) => s.slug === slug));
     const s = LIST[i];
     document.title = `${s.title} — ${S.name}`;
@@ -48,11 +50,11 @@
         </div>
       </section>
       <section class="photos">${s.photos.map((f, n) => `
-        <figure data-n="${n}"><img class="fade" src="${src(s, f)}" alt="${esc(s.title)} ${n + 1}" loading="lazy"></figure>`).join("")}
+        <figure data-n="${n}"><img class="fade" src="${src(s, f)}" alt="${esc(s.title)} ${n + 1}" ${n === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></figure>`).join("")}
       </section>
       ${LIST.length > 1 ? `<nav class="series-nav">
-        <a class="link" href="series.html?s=${encodeURIComponent(prev.slug)}">← ${esc(prev.title)}</a>
-        <a class="link" href="series.html?s=${encodeURIComponent(next.slug)}">${esc(next.title)} →</a>
+        <a class="link" href="${url(prev)}">← ${esc(prev.title)}</a>
+        <a class="link" href="${url(next)}">${esc(next.title)} →</a>
       </nav>` : ""}`;
     fadeIn($("#main"));
 
@@ -87,7 +89,7 @@
       <section class="about">
         <h1>About</h1>
         <div class="body">
-          ${S.aboutPhoto ? `<img class="portrait fade" src="${esc(S.aboutPhoto)}" alt="${esc(S.name)}">` : ""}
+          ${S.aboutPhoto ? `<img class="portrait fade" src="${esc(abs(S.aboutPhoto))}" alt="${esc(S.name)}">` : ""}
           ${(S.about || []).map((p) => `<p>${esc(p)}</p>`).join("")}
           <div class="contact">
             ${S.email ? `<a class="link" href="mailto:${esc(S.email)}">${esc(S.email)}</a>` : ""}
